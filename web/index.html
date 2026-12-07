@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirSense | Accueil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body>
+<div class="auth">
+  <section class="auth-side">
+    <a class="brand" href="/" aria-label="AirSense">
+      <span class="brand-symbol"><i data-lucide="activity"></i></span>
+      <span class="brand-name">air<span>sense</span><small>ENVIRONMENTAL INTELLIGENCE</small></span>
+    </a>
+    <div>
+      <h1>Respirez un air que vous mesurez</h1>
+      <p>Suivez le CO₂, les particules fines, la température et l'humidité de votre pièce, et sachez quand aérer.</p>
+      <ul>
+        <li>Mesures envoyées par l'ESP32</li>
+        <li>Alertes quand le CO₂ atteint 1000 ppm</li>
+      </ul>
+    </div>
+    <small>Projet IoT · Université Cadi Ayyad, Marrakech</small>
+  </section>
+
+  <main class="auth-main">
+    <div class="auth-box">
+      <h2>Connexion</h2>
+      <p class="lead">Accédez à vos mesures en direct.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Nom d'utilisateur</label>
+          <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="error" id="loginError" role="alert"></p>
+        <button class="btn-primary btn-block" type="submit" id="loginBtn">Se connecter</button>
+      </form>
+    </div>
+  </main>
+</div>
+<script>if (window.lucide) lucide.createIcons();</script>
+<script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+/* AirSense dashboard — interface design ported from the "Aeris" dist build.
+   Only used by dashboard.html (index.html keeps css/style.css + css/extra.css). */
+
+:root {
+  --ink: #202938;
+  --muted: #566479;
+  --line: #dbe1e8;
+  --blue: #075bbd;
+  --nav: #081b31;
+  color: var(--ink);
+  background: #f3f4f6;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+button, a.nav { min-height: 44px; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  color: inherit;
+  background: #fff;
+  border-radius: 0;
+  padding: 0 13px;
+}
+button:hover:not(:disabled) { border-color: #8194c9; }
+a:focus-visible, button:focus-visible { outline-offset: 3px; outline: 3px solid #6485ee; }
+h1, h2, h3, p { margin: 0; }
+h1 { letter-spacing: -1.1px; font-size: 32px; }
+h2 { letter-spacing: -.35px; font-size: 19px; }
+h3 { font-size: 15px; }
+p, small { color: var(--muted); line-height: 1.55; }
+small { font-size: 14px; }
+svg { vertical-align: middle; flex: none; width: 20px; height: 20px; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- layout shell ---------- */
+.shell { grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; display: grid; }
+.workspace-content { min-width: 0; }
+.mobile-nav, .nav-scrim { display: none; }
+main { max-width: 1560px; margin: auto; padding: 29px 32px 40px; }
+
+/* ---------- sidebar ---------- */
+.sidebar { background: var(--nav); color: #eef2ff; flex-direction: column; gap: 0; padding: 0; display: flex; }
+.sidebar-bar {
+  background: var(--blue); color: #fff; min-height: 64px;
+  justify-content: space-between; align-items: center; padding: 0 12px 0 20px; display: flex;
+}
+.sidebar-name { align-items: center; gap: 10px; font-size: 18px; font-weight: 700; display: flex; }
+#nav-toggle { min-width: 44px; color: inherit; background: 0 0; border: 0; place-items: center; padding: 0; display: grid; }
+#nav-toggle:hover { background: #00499e; }
+.sidebar nav { gap: 0; padding: 32px 0; display: grid; }
+.nav { align-items: center; gap: 14px; display: flex; }
+.sidebar .nav {
+  color: #bdc8d5; text-transform: uppercase; border-radius: 0; gap: 14px;
+  padding: 0 22px; font-weight: 650; position: relative;
+}
+.sidebar .nav:hover, .sidebar .nav[aria-current] { color: #fff; background: #102940; }
+.sidebar .nav[aria-current]:before { content: ""; background: #02d3b8; width: 6px; position: absolute; inset: 0 auto 0 0; }
+.accountbox { border-top: 1px solid #39445a; margin: auto 0 0; padding: 16px; }
+.account { align-items: center; gap: 11px; display: flex; }
+.account strong { overflow-wrap: anywhere; }
+.account small { color: #bcc8dd; display: block; }
+.avatar { width: 40px; height: 40px; color: #fff; background: #2e3a54; flex: none; place-items: center; display: grid; }
+.accountbox button { color: #e9efff; background: 0 0; border-color: #45526a; width: 100%; margin-top: 14px; }
+#logout { justify-content: center; align-items: center; gap: 8px; display: flex; }
+#logout:hover, #logout:focus-visible { color: #fff; background: #102940; border-color: #5d7391; }
+
+/* ---------- common blocks ---------- */
+.intro { margin-bottom: 18px; }
+.dashboard-welcome h1 { overflow-wrap: anywhere; }
+.section-head { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; display: flex; }
+.section-head p { margin-top: 4px; }
+.grid { gap: 14px; display: grid; }
+.row { align-items: center; gap: 11px; display: flex; }
+.spread { flex-wrap: wrap; justify-content: space-between; }
+.card { border: 1px solid var(--line); background: #fff; border-radius: 0; min-width: 0; padding: 15px; box-shadow: none; }
+
+.badge {
+  color: #43516a; white-space: nowrap; background: #eef1f6; border-radius: 100px;
+  align-items: center; gap: 6px; padding: 4px 8px; font-size: 12px; font-weight: 650; display: inline-flex;
+}
+.badge:before { content: ""; background: currentColor; border-radius: 50%; width: 6px; height: 6px; }
+.badge.blue  { color: #2946af; background: #eaf0ff; }
+.badge.green { color: #146144; background: #e6f6ef; }
+.badge.amber { color: #80501b; background: #fff1d9; }
+.badge.red   { color: #a22432; background: #fdecee; }
+.glyph { width: 40px; height: 40px; color: var(--blue); background: #eaf0ff; flex: none; place-items: center; display: grid; }
+
+/* ---------- instant measures ---------- */
+.sensors { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sensor h3 { margin-top: 11px; }
+.sensor-heading { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "icon badge" "title title"; align-items: center; display: grid; }
+.sensor-heading .glyph { grid-area: icon; }
+.sensor-heading h3 { grid-area: title; }
+.sensor-heading .badge { grid-area: badge; }
+.reading { margin: 3px 0 9px; font-size: 29px; font-weight: 700; line-height: 1.2; }
+.reading small { margin-left: 7px; font-weight: 500; }
+.foot { border-top: 1px solid var(--line); padding-top: 8px; }
+.sensor-short-time, .range-short { display: none; }
+.footnote { margin-top: 10px; }
+.js-pred { display: block; margin: -4px 0 9px; font-variant-numeric: tabular-nums; }
+
+/* ---------- air monitor ---------- */
+.progress { height: 8px; background: #eef1f6; margin-top: 12px; }
+.progress[hidden] { display: none; }
+.progress span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .3s; }
+
+/* ---------- device + alerts ---------- */
+.operations { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+.statusgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; display: grid; }
+.statusgrid div { background: #f6f8fc; border-radius: 0; padding: 8px 10px; }
+.statusgrid strong { margin-top: 3px; display: block; }
+.operations .card > p { margin-top: 10px; }
+.alert-list { margin-top: 12px; }
+.alert-item { border-top: 1px solid var(--line); gap: 12px; padding: 10px 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.alert-item:first-child { border-top: 0; padding-top: 0; }
+.alert-item strong { overflow-wrap: anywhere; font-weight: 600; }
+.alert-item time { color: var(--muted); white-space: nowrap; }
+.muted-note { margin-top: 12px; }
+
+/* ---------- historical trends ---------- */
+.history { margin-top: 23px; }
+.ranges { flex-wrap: wrap; gap: 4px; display: flex; }
+.ranges button[aria-pressed=true] { color: #263d9d; background: #eaf0ff; border-color: #ccd9ff; font-weight: 700; }
+.chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chart-grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.chart-unit:before { background: var(--series-color); }
+.plot { height: 150px; margin-top: 12px; position: relative; }
+.empty {
+  position: absolute; inset: 0; text-align: center; place-content: center; gap: 5px; padding: 10px; display: grid;
+  background: repeating-linear-gradient(#fafbfe 0 29px, #edf1f8 29px 30px); border-radius: 0;
+}
+.empty[hidden] { display: none; }
+.empty svg { color: #4b64a4; margin: auto; }
+
+/* ---------- table ---------- */
+.tablewrap { overflow: auto; }
+.tablewrap:focus-visible { outline: 3px solid #6485ee; }
+table { border-collapse: collapse; text-align: left; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); white-space: nowrap; padding: 10px; }
+th { color: var(--muted); background: #f6f8fc; }
+.empty-cell { text-align: center; color: var(--muted); }
+
+/* ---------- responsive ---------- */
+@media (width <= 1100px) { .sensors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width <= 760px) {
+  .shell { grid-template-columns: 1fr; }
+  main { padding-left: 15px; padding-right: 15px; }
+  .operations, .chart-grid { grid-template-columns: 1fr; }
+  .sensors { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sensor-heading { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon title badge"; gap: 10px; }
+  .sensor-heading h3 { margin: 0; }
+  .reading { font-variant-numeric: tabular-nums; font-size: 26px; }
+  .sensor-short-time, .range-short { display: inline; }
+  .sensor-full-time, .range-full { display: none; }
+  .history .section-head { grid-template-columns: minmax(0, 1fr); gap: 8px; display: grid; }
+  .history .ranges { white-space: nowrap; scrollbar-width: none; flex-wrap: nowrap; gap: 8px; padding: 6px; overflow-x: auto; }
+  .history .ranges::-webkit-scrollbar { display: none; }
+  .history .ranges button { border-radius: 999px; flex: none; min-width: 44px; min-height: 44px; }
+  [data-range=live] .range-short:before { content: ""; vertical-align: 1px; background: #087568; border-radius: 50%; width: 7px; height: 7px; margin-right: 6px; display: inline-block; }
+  .history .plot { height: 170px; }
+}
+@media (width <= 390px) { .alert-item { grid-template-columns: 1fr; gap: 4px; } }
+
+/* desktop: sticky sidebar that collapses to an icon rail */
+@media (width > 760px) and (hover: hover), (width > 760px) and (pointer: fine), (width > 760px) and (pointer: none) {
+  .sidebar { align-self: start; height: 100dvh; position: sticky; top: 0; overflow-y: auto; }
+  .sidebar-bar { flex-shrink: 0; }
+  .compact { grid-template-columns: 68px minmax(0, 1fr); }
+  .compact :is(.sidebar-name, .nav span, .account, #logout span) { display: none; }
+  .compact .sidebar-bar, .compact .nav { justify-content: center; padding-inline: 0; }
+  .compact .sidebar nav { grid-template-columns: minmax(0, 1fr); }
+  .compact .accountbox { padding-inline: 10px; }
+}
+
+/* mobile / touch: off-canvas drawer */
+@media (width <= 760px), (hover: none) and (pointer: coarse) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .mobile-nav { z-index: 10; background: var(--nav); color: #fff; align-items: center; min-height: 64px; padding-inline: 15px; display: flex; position: sticky; top: 0; }
+  #nav-open { min-width: 44px; color: inherit; background: 0 0; border-color: #45526a; place-items: center; padding: 0; display: grid; }
+  .sidebar { z-index: 21; width: min(232px, 100% - 44px); display: none; position: fixed; inset: 0 auto 0 0; overflow-y: auto; }
+  .drawer-open .sidebar { display: flex; }
+  .drawer-open .nav-scrim { z-index: 20; background: #081b3199; display: block; position: fixed; inset: 0; }
+  .sidebar nav { display: grid; }
+  .accountbox { display: block; }
+  body:has(.drawer-open) { overflow: hidden; }
+}
